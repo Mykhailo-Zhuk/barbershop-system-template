@@ -26,7 +26,7 @@ npm run dev
 
 1. Відредагуйте [`src/config/salon.config.ts`](src/config/salon.config.ts): назва бренду, філії, години, послуги, майстри, чіпси Паспорта зачіски та правила лояльності.
 2. Замініть стенд-ін фото у `public/assets/img/` власними фотографіями салону.
-3. Для підключення **Supabase** виконайте SQL-міграцію [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) та додайте у `.env.local` `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Publishable key) і `SUPABASE_SECRET_KEY` (Secret key).
+3. **Робота без БД:** інтеграцію із Supabase наразі відключено — система працює автономно з локальним збереженням стану в браузері (`localStorage`) та легким API без зовнішньої бази даних. SQL-схема у [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) збережена як заготовка для майбутнього підключення БД.
 4. Для онлайн-оплат (за замовчуванням увімкнено оплату в салоні) активуйте один з українських адаптерів у `.env.local`: `monobank`, `liqpay` або `wayforpay`.
 
 ## Перевірки
