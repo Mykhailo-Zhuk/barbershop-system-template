@@ -1,0 +1,17 @@
+{
+  "name": "Тарвен — перукарня та кабінет клієнта",
+  "short_name": "Тарвен",
+  "description": "Онлайн-запис, паспорт зачіски, гарячі вікна зі знижкою та поради майстрів.",
+  "start_url": "/cabinet",
+  "display": "standalone",
+  "background_color": "#efe9e0",
+  "theme_color": "#efe9e0",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

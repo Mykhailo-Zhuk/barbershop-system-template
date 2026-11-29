@@ -1,0 +1,12 @@
+{
+  "brand": "Тарвен",
+  "latin": "Tarven",
+  "searched": true,
+  "queries": [
+    {
+      "query": "\"Tarven\" barbershop OR \"hair salon\" OR \"Тарвен\" перукарня",
+      "conflict": false,
+      "note": "No existing barbershop or hair salon named Tarven / Тарвен found in search results."
+    }
+  ]
+}

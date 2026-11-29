@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "ignorePatterns": [
+    "public/**",
+    ".taste-skill/**",
+    ".next/**"
+  ],
+  "duplicates": {
+    "minOccurrences": 2
+  },
+  "boundaries": {
+    "zones": [
+      { "name": "app", "patterns": ["src/app/**"] },
+      { "name": "components", "patterns": ["src/components/**"] },
+      { "name": "lib", "patterns": ["src/lib/**"] },
+      { "name": "config", "patterns": ["src/config/**"] },
+      { "name": "types", "patterns": ["src/types/**"] }
+    ],
+    "rules": [
+      { "from": "types", "allow": ["types"] },
+      { "from": "config", "allow": ["config", "types"] },
+      { "from": "lib", "allow": ["lib", "config", "types"] },
+      { "from": "components", "allow": ["components", "lib", "config", "types"] },
+      { "from": "app", "allow": ["app", "components", "lib", "config", "types"] }
+    ]
+  }
+}
