@@ -194,8 +194,9 @@ export function QrStickerStudio() {
           onClick={() => {
             void handleCopy();
           }}
-          className="inline-flex items-center gap-1 bg-transparent border-0 p-1 cursor-pointer shrink-0 text-xs font-medium"
-          style={{ color: 'var(--p-ink)', fontFamily: 'var(--font-text)' }}
+          aria-live="polite"
+          className="ws-btn ws-btn--secondary shrink-0 text-xs"
+          style={{ minHeight: 40, padding: '0 12px', fontSize: 13 }}
         >
           {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
           <span>{copied ? 'Скопійовано' : 'Копіювати'}</span>

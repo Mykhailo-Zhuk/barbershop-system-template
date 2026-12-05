@@ -72,8 +72,8 @@ export function ReferencePhotoPicker({ value, onChange }: ReferencePhotoPickerPr
             setUrlDraft(safePreview.startsWith('data:') ? '' : safePreview);
             setError('');
           }}
-          className="inline-flex items-center gap-1.5 text-sm bg-transparent border-0 p-0 cursor-pointer"
-          style={{ color: 'var(--p-action)', fontFamily: 'var(--font-text)', fontWeight: 500 }}
+          className="inline-flex items-center gap-1.5 text-sm bg-transparent border-0 cursor-pointer"
+          style={{ color: 'var(--p-action)', fontFamily: 'var(--font-text)', fontWeight: 500, minHeight: 40, padding: '4px 8px' }}
         >
           <Link2 size={15} aria-hidden="true" />
           <span>{showUrlInput ? 'Сховати поле посилання' : 'Або вставити посилання'}</span>
@@ -85,7 +85,8 @@ export function ReferencePhotoPicker({ value, onChange }: ReferencePhotoPickerPr
         id="p-ref-file"
         type="file"
         accept="image/*"
-        className="sr-only"
+        className="hidden"
+        aria-hidden="true"
         onChange={(e) => {
           void handleFile(e.target.files?.[0]);
         }}
@@ -121,7 +122,7 @@ export function ReferencePhotoPicker({ value, onChange }: ReferencePhotoPickerPr
               <button
                 type="button"
                 className="ws-btn ws-btn--secondary"
-                style={{ minHeight: 38, padding: '0 14px', fontSize: 14 }}
+                style={{ minHeight: 42, padding: '0 14px', fontSize: 14 }}
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isProcessing}
               >
@@ -131,7 +132,7 @@ export function ReferencePhotoPicker({ value, onChange }: ReferencePhotoPickerPr
               <button
                 type="button"
                 className="ws-btn ws-btn--danger"
-                style={{ minHeight: 38, padding: '0 14px', fontSize: 14 }}
+                style={{ minHeight: 42, padding: '0 14px', fontSize: 14 }}
                 onClick={() => {
                   onChange('');
                   setError('');
@@ -250,6 +251,8 @@ export function ReferencePhotoPicker({ value, onChange }: ReferencePhotoPickerPr
                   <img
                     src={work.photoUrl}
                     alt={work.title}
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
                 </div>
