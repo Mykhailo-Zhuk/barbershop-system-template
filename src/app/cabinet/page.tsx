@@ -209,6 +209,7 @@ export default function CabinetPage() {
               </label>
               <input
                 id="q-name"
+                autoComplete="name"
                 className="ws-input"
                 value={quickName}
                 onChange={(e) => setQuickName(e.target.value)}
@@ -222,6 +223,7 @@ export default function CabinetPage() {
               </label>
               <input
                 id="q-contact"
+                autoComplete="email"
                 className="ws-input"
                 value={quickContact}
                 onChange={(e) => setQuickContact(e.target.value)}
@@ -259,9 +261,10 @@ export default function CabinetPage() {
                 <button
                   key={c.id}
                   type="button"
+                  aria-pressed={c.id === activeClient.id}
                   onClick={() => switchDemoClient(c.id)}
                   className={`ws-chip ${c.id === activeClient.id ? 'ws-chip--active' : ''}`}
-                  style={{ minHeight: 34, padding: '2px 10px', fontSize: 13 }}
+                  style={{ minHeight: 40, padding: '4px 12px', fontSize: 13 }}
                 >
                   {c.fullName.split(' ')[0]}
                 </button>
@@ -269,7 +272,7 @@ export default function CabinetPage() {
             </div>
           </div>
           {quickNotice ? (
-            <p className="m-0 text-sm" style={{ color: 'var(--p-action)' }}>
+            <p role="status" aria-live="polite" className="m-0 text-sm" style={{ color: 'var(--p-action)' }}>
               {quickNotice}
             </p>
           ) : null}
@@ -324,7 +327,7 @@ export default function CabinetPage() {
             </span>
           </div>
           {repeatMessage ? (
-            <p className="m-0 text-sm" style={{ color: 'var(--p-action)' }}>
+            <p role="status" aria-live="polite" className="m-0 text-sm" style={{ color: 'var(--p-action)' }}>
               {repeatMessage}
             </p>
           ) : null}
@@ -346,6 +349,7 @@ export default function CabinetPage() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
+              aria-pressed={activeClient.isNearbyBranch}
               onClick={() => updateClientPrefs({ isNearbyBranch: !activeClient.isNearbyBranch })}
               className={`ws-chip ${activeClient.isNearbyBranch ? 'ws-chip--active' : ''}`}
             >
@@ -353,6 +357,7 @@ export default function CabinetPage() {
             </button>
             <button
               type="button"
+              aria-pressed={activeClient.hotSlotsOptIn}
               onClick={() => updateClientPrefs({ hotSlotsOptIn: !activeClient.hotSlotsOptIn })}
               className={`ws-chip ${activeClient.hotSlotsOptIn ? 'ws-chip--active' : ''}`}
             >
@@ -412,7 +417,7 @@ export default function CabinetPage() {
           </div>
         )}
         {hotSlotMessage ? (
-          <p className="mt-3 mb-0 text-sm font-medium" style={{ color: 'var(--p-action)' }}>
+          <p role="status" aria-live="polite" className="mt-3 mb-0 text-sm font-medium" style={{ color: 'var(--p-action)' }}>
             {hotSlotMessage}
           </p>
         ) : null}
@@ -441,6 +446,7 @@ export default function CabinetPage() {
                   <button
                     key={chip}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => handleToggleChip(chip)}
                     className={`ws-chip ${active ? 'ws-chip--active' : ''}`}
                   >
@@ -523,7 +529,7 @@ export default function CabinetPage() {
               Зберегти паспорт зачіски
             </button>
             {passportSaved ? (
-              <span className="text-sm font-medium" style={{ color: 'var(--p-action)' }}>
+              <span role="status" aria-live="polite" className="text-sm font-medium" style={{ color: 'var(--p-action)' }}>
                 Збережено — майстер бачить оновлену картку
               </span>
             ) : null}
@@ -630,7 +636,7 @@ export default function CabinetPage() {
                           <button
                             type="button"
                             className="ws-btn ws-btn--danger"
-                            style={{ minHeight: 36, fontSize: 13, padding: '0 12px' }}
+                            style={{ minHeight: 42, fontSize: 14, padding: '0 14px' }}
                             onClick={() => updateAppointmentStatus(appt.id, 'cancelled', 'client')}
                           >
                             Скасувати в 1 клік
@@ -672,7 +678,7 @@ export default function CabinetPage() {
                       type="button"
                       disabled={rec.reservedAtReception}
                       className="ws-btn ws-btn--secondary"
-                      style={{ minHeight: 38, fontSize: 14 }}
+                      style={{ minHeight: 42, fontSize: 14 }}
                       onClick={() => reserveCareRecipe(rec.id)}
                     >
                       {rec.reservedAtReception
@@ -714,6 +720,7 @@ export default function CabinetPage() {
                   <button
                     key={star}
                     type="button"
+                    aria-pressed={reviewRating === star}
                     onClick={() => setReviewRating(star)}
                     className={`ws-chip ${reviewRating === star ? 'ws-chip--active' : ''}`}
                   >
@@ -739,7 +746,7 @@ export default function CabinetPage() {
               Надіслати оцінку
             </button>
             {reviewFeedback ? (
-              <div className="ws-card">
+              <div className="ws-card" role="status" aria-live="polite">
                 <p className="m-0 text-sm">{reviewFeedback.text}</p>
                 {reviewFeedback.showGoogleLink ? (
                   <a
