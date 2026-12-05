@@ -242,8 +242,6 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <link rel="stylesheet" href="/assets/system.css" />
-        <link rel="stylesheet" href="/assets/motion/motion.css" />
-        <link rel="stylesheet" href="/assets/layout/layout.css" />
         <style dangerouslySetInnerHTML={{ __html: TASTE_TOKENS_CSS }} />
       </head>
       <body>

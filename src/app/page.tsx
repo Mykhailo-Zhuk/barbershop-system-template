@@ -17,6 +17,8 @@ export default function HomePage() {
 
   return (
     <>
+      <link rel="stylesheet" href="/assets/motion/motion.css" precedence="default" />
+      <link rel="stylesheet" href="/assets/layout/layout.css" precedence="default" />
       {/*
         type: place
         deal: hero place, nav nav-split, close close-photo, footer footer-visit, rhythm surface-pairs, buttons arrow, mark dots, offer pair, place story, type-moment address
