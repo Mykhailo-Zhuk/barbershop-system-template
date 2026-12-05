@@ -243,22 +243,15 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <link rel="stylesheet" href="/assets/system.css" />
-        <link rel="stylesheet" href="/assets/ui/cards.css" />
         <link rel="stylesheet" href="/assets/motion/motion.css" />
         <link rel="stylesheet" href="/assets/layout/layout.css" />
         <style dangerouslySetInnerHTML={{ __html: TASTE_TOKENS_CSS }} />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-        <link rel="modulepreload" href="/assets/moments/picture-develops/moment.js" />
       </head>
       <body>
         <Script id="taste-init-flags" strategy="beforeInteractive">
           {`document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);`}
         </Script>
         <SalonProvider>{children}</SalonProvider>
-        <Script type="module" src="/assets/system.js" strategy="afterInteractive" />
-        <Script type="module" src="/assets/motion/motion.js" strategy="afterInteractive" />
-        <Script type="module" src="/assets/layout/layout.js" strategy="afterInteractive" />
       </body>
     </html>
   );

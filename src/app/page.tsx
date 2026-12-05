@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Script from 'next/script';
 import { SALON_CONFIG } from '@/config/salon.config';
 
 const ARROW_SVG = (
@@ -490,6 +491,8 @@ export default function HomePage() {
           {SALON_CONFIG.primaryActionLabel}
         </Link>
       </nav>
+      <Script type="module" src="/assets/system.js" strategy="afterInteractive" />
+      <Script type="module" src="/assets/motion/motion.js" strategy="afterInteractive" />
     </>
   );
 }
