@@ -284,14 +284,25 @@ function BookingContent() {
           </div>
 
           <div>
-            <p className="ws-label">Вільні години ({selectedMaster.displayName})</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <p className="ws-label m-0">
+                Вільні години ({selectedMaster.displayName})
+              </p>
+              <span className="text-xs" style={{ color: 'var(--p-muted)' }}>
+                Доступно: {slots.filter((s) => s.available).length} із {slots.length}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Вільний час">
               {slots.map((slot) => (
                 <button
                   key={slot.startTime}
                   type="button"
                   disabled={!slot.available}
-                  onClick={() => setSelectedTime(slot.startTime)}
+                  aria-pressed={selectedTime === slot.startTime}
+                  onClick={() => {
+                    setSelectedTime(slot.startTime);
+                    setErrorMessage('');
+                  }}
                   className={`ws-chip ${selectedTime === slot.startTime ? 'ws-chip--active' : ''}`}
                   style={!slot.available ? { opacity: 0.35, cursor: 'not-allowed', textDecoration: 'line-through' } : undefined}
                 >
@@ -309,6 +320,7 @@ function BookingContent() {
               <input
                 id="bk-name"
                 type="text"
+                autoComplete="name"
                 className="ws-input"
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
@@ -323,6 +335,7 @@ function BookingContent() {
               <input
                 id="bk-contact"
                 type="text"
+                autoComplete="email"
                 className="ws-input"
                 value={clientContact}
                 onChange={(e) => setClientContact(e.target.value)}
@@ -374,7 +387,7 @@ function BookingContent() {
           ) : null}
 
           {statusMessage ? (
-            <div className="ws-card" role="status" style={{ borderColor: 'var(--p-action)' }}>
+            <div className="ws-card" role="status" aria-live="polite" style={{ borderColor: 'var(--p-action)' }}>
               <p className="m-0 font-medium">{statusMessage}</p>
               <div className="flex flex-wrap gap-4 mt-3">
                 <Link className="link" href="/cabinet">
@@ -417,7 +430,7 @@ function BookingContent() {
               Стати в лист очікування на {date}
             </button>
             {waitlistDone ? (
-              <p className="m-0 text-sm" style={{ color: 'var(--p-action)' }}>
+              <p role="status" aria-live="polite" className="m-0 text-sm" style={{ color: 'var(--p-action)' }}>
                 Ви в пріоритеті №1 на {date} для {selectedMaster.displayName}.
               </p>
             ) : null}
@@ -482,7 +495,7 @@ function BookingContent() {
               Оформити сертифікат
             </button>
             {createdCertCode ? (
-              <div className="ws-card">
+              <div className="ws-card" role="status" aria-live="polite">
                 <p className="m-0 text-xs" style={{ color: 'var(--p-muted)' }}>
                   Код електронного сертифіката
                 </p>
