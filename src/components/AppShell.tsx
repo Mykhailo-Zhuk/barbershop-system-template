@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SALON_CONFIG } from '@/config/salon.config';
 import { useSalon } from '@/lib/store/salon-context';
+
+let cachedAdminAuth: boolean | null = null;
 
 const BASE_NAV_ITEMS = [
   { href: '/', label: 'Вітрина' },
@@ -28,23 +30,46 @@ export function AppShell({
   const pathname = usePathname();
   const { activeClient, state } = useSalon();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(() => cachedAdminAuth ?? false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     let active = true;
-    const syncAdminSession = async () => {
+    const syncAdminSession = async (force = false) => {
+      if (!force && cachedAdminAuth !== null) {
+        if (active) setIsAdmin(cachedAdminAuth);
+        return;
+      }
       try {
         const res = await fetch('/api/admin/session', { cache: 'no-store' });
         if (!res.ok) return;
         const data = (await res.json()) as { authenticated: boolean };
-        if (active) setIsAdmin(Boolean(data.authenticated));
+        cachedAdminAuth = Boolean(data.authenticated);
+        if (active) setIsAdmin(cachedAdminAuth);
       } catch {
+        cachedAdminAuth = false;
         if (active) setIsAdmin(false);
       }
     };
-    void syncAdminSession();
+    void syncAdminSession(false);
     const handler = () => {
-      void syncAdminSession();
+      void syncAdminSession(true);
     };
     window.addEventListener('tarven-admin-session-changed', handler);
     return () => {
@@ -66,6 +91,9 @@ export function AppShell({
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Перейти до основного змісту
+      </a>
       <header
         style={{
           position: 'fixed',
@@ -148,10 +176,12 @@ export function AppShell({
               {activeClient.fullName}
             </span>
             <button
+              ref={menuButtonRef}
               type="button"
               className="lg:!hidden ws-btn ws-btn--secondary"
-              style={{ minHeight: 40, padding: '0 12px' }}
+              style={{ minHeight: 44, minWidth: 44, padding: '0 14px' }}
               aria-expanded={menuOpen}
+              aria-controls="ws-mobile-nav"
               aria-label="Відкрити меню"
               onClick={() => setMenuOpen((v) => !v)}
             >
@@ -161,7 +191,9 @@ export function AppShell({
         </div>
 
         {menuOpen ? (
-          <div
+          <nav
+            id="ws-mobile-nav"
+            aria-label="Мобільна навігація"
             className="lg:hidden"
             style={{
               background: 'var(--p-bg)',
@@ -169,29 +201,44 @@ export function AppShell({
               padding: '16px 24px',
             }}
           >
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={pathname === item.href ? 'page' : undefined}
                   onClick={() => setMenuOpen(false)}
                   style={{
                     fontSize: 17,
+                    minHeight: 44,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
                     paddingBlock: 6,
                     color: pathname === item.href ? 'var(--p-action)' : 'var(--p-ink)',
                     fontWeight: pathname === item.href ? 600 : 500,
                     textDecoration: 'none',
                   }}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {item.href === '/cabinet' && openHotSlotsCount > 0 ? (
+                    <span className="ws-badge ws-badge--accent" style={{ padding: '2px 8px', fontSize: 12 }}>
+                      -{state.hotSlots[0]?.discountPercent ?? 15}%
+                    </span>
+                  ) : null}
+                  {item.href === '/admin' && pendingBookingsCount > 0 ? (
+                    <span className="ws-badge ws-badge--warn" style={{ padding: '2px 8px', fontSize: 12 }}>
+                      {pendingBookingsCount}
+                    </span>
+                  ) : null}
                 </Link>
               ))}
             </div>
-          </div>
+          </nav>
         ) : null}
       </header>
 
-      <main className="ws-page">
+      <main id="main-content" tabIndex={-1} className="ws-page">
         <div className="ws-container">
           <div
             style={{
