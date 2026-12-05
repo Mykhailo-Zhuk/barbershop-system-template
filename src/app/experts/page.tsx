@@ -84,6 +84,7 @@ export default function ExpertsPage() {
                   <button
                     key={val}
                     type="button"
+                    aria-pressed={quizHair === val}
                     onClick={() => setQuizHair(val)}
                     className={`ws-chip ${quizHair === val ? 'ws-chip--active' : ''}`}
                   >
@@ -106,6 +107,7 @@ export default function ExpertsPage() {
                   <button
                     key={val}
                     type="button"
+                    aria-pressed={quizGoal === val}
                     onClick={() => setQuizGoal(val)}
                     className={`ws-chip ${quizGoal === val ? 'ws-chip--active' : ''}`}
                   >
@@ -120,6 +122,7 @@ export default function ExpertsPage() {
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
+                  aria-pressed={quizEffort === 'minimal'}
                   onClick={() => setQuizEffort('minimal')}
                   className={`ws-chip ${quizEffort === 'minimal' ? 'ws-chip--active' : ''}`}
                 >
@@ -127,6 +130,7 @@ export default function ExpertsPage() {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={quizEffort === 'styled'}
                   onClick={() => setQuizEffort('styled')}
                   className={`ws-chip ${quizEffort === 'styled' ? 'ws-chip--active' : ''}`}
                 >
@@ -177,6 +181,8 @@ export default function ExpertsPage() {
                     <img
                       src={post.photoUrl}
                       alt={post.title}
+                      loading="lazy"
+                      decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                   </div>
@@ -204,7 +210,7 @@ export default function ExpertsPage() {
                   <Link
                     href={`/book?master=${post.masterId}&service=${post.recommendedServiceId}`}
                     className="ws-btn ws-btn--secondary"
-                    style={{ minHeight: 40, fontSize: 14 }}
+                    style={{ minHeight: 42, fontSize: 14 }}
                   >
                     Записатися до цього майстра
                   </Link>
@@ -258,7 +264,7 @@ export default function ExpertsPage() {
                     {isRegistered ? 'Ви вже записані' : 'Забронювати місце в 1 клік'}
                   </button>
                   {mcFeedback[mc.id] ? (
-                    <p className="mt-2 mb-0 text-sm" style={{ color: 'var(--p-action)' }}>
+                    <p role="status" aria-live="polite" className="mt-2 mb-0 text-sm" style={{ color: 'var(--p-action)' }}>
                       {mcFeedback[mc.id]}
                     </p>
                   ) : null}
@@ -280,6 +286,7 @@ export default function ExpertsPage() {
               <button
                 key={tag}
                 type="button"
+                aria-pressed={hairFilter === tag}
                 onClick={() => setHairFilter(tag)}
                 className={`ws-chip ${hairFilter === tag ? 'ws-chip--active' : ''}`}
               >
@@ -299,6 +306,8 @@ export default function ExpertsPage() {
                     <img
                       src={work.photoUrl}
                       alt={work.title}
+                      loading="lazy"
+                      decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                   </div>
@@ -319,7 +328,7 @@ export default function ExpertsPage() {
                 <Link
                   href={`/book?master=${work.masterId}&service=${work.serviceId}&work=${work.id}`}
                   className="ws-btn ws-btn--secondary"
-                  style={{ minHeight: 38, fontSize: 14 }}
+                  style={{ minHeight: 42, fontSize: 14 }}
                 >
                   Хочу такий результат
                 </Link>

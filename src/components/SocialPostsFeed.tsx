@@ -69,9 +69,10 @@ export function SocialPostsFeed({ posts, embedded = false, onDelete }: SocialPos
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Фільтр платформ">
           <button
             type="button"
+            aria-pressed={filter === 'all'}
             onClick={() => setFilter('all')}
             className={`ws-chip ${filter === 'all' ? 'ws-chip--active' : ''}`}
-            style={{ minHeight: 32, padding: '2px 10px', fontSize: 13 }}
+            style={{ minHeight: 40, padding: '4px 12px', fontSize: 13 }}
           >
             Усі
           </button>
@@ -79,9 +80,10 @@ export function SocialPostsFeed({ posts, embedded = false, onDelete }: SocialPos
             <button
               key={platform}
               type="button"
+              aria-pressed={filter === platform}
               onClick={() => setFilter(platform)}
               className={`ws-chip ${filter === platform ? 'ws-chip--active' : ''}`}
-              style={{ minHeight: 32, padding: '2px 10px', fontSize: 13 }}
+              style={{ minHeight: 40, padding: '4px 12px', fontSize: 13 }}
             >
               {PLATFORM_META[platform].label}
             </button>
@@ -115,6 +117,10 @@ export function SocialPostsFeed({ posts, embedded = false, onDelete }: SocialPos
                     <img
                       src={cover}
                       alt={post.title}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
                       className="block w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -161,8 +167,8 @@ export function SocialPostsFeed({ posts, embedded = false, onDelete }: SocialPos
                       type="button"
                       onClick={() => onDelete(post.id)}
                       aria-label={`Видалити пост ${post.title}`}
-                      className="inline-flex items-center gap-1 bg-transparent border-0 p-1 cursor-pointer text-xs"
-                      style={{ color: '#8f261e', fontFamily: 'var(--font-text)' }}
+                      className="inline-flex items-center gap-1 bg-transparent border-0 cursor-pointer text-xs"
+                      style={{ color: '#8f261e', fontFamily: 'var(--font-text)', minHeight: 40, padding: '4px 8px' }}
                     >
                       <Trash2 size={14} aria-hidden="true" />
                       <span>Видалити</span>
