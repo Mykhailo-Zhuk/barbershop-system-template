@@ -124,6 +124,7 @@ export default function AdminPage() {
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="button"
+            aria-pressed={state.autoConfirmRegulars}
             onClick={toggleAutoConfirmRegulars}
             className={`ws-chip ${state.autoConfirmRegulars ? 'ws-chip--active' : ''}`}
           >
@@ -138,14 +139,14 @@ export default function AdminPage() {
           <Link
             href="/admin/analytics"
             className="ws-btn ws-btn--primary"
-            style={{ minHeight: 38, fontSize: 14 }}
+            style={{ minHeight: 42, fontSize: 14 }}
           >
             Аналітика (лише адмін)
           </Link>
           <button
             type="button"
             className="ws-btn ws-btn--secondary"
-            style={{ minHeight: 38, fontSize: 14 }}
+            style={{ minHeight: 42, fontSize: 14 }}
             onClick={resetDemoState}
           >
             Скинути демо-дані
@@ -214,7 +215,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         className="ws-btn ws-btn--primary"
-                        style={{ minHeight: 36, fontSize: 13, padding: '0 12px' }}
+                        style={{ minHeight: 42, fontSize: 14, padding: '0 14px' }}
                         onClick={() => {
                           const offer = launchHotSlotFromCancelled(appt.id, 15);
                           if (offer) {
@@ -277,7 +278,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         className="ws-btn ws-btn--primary"
-                        style={{ minHeight: 36, fontSize: 13, padding: '0 14px' }}
+                        style={{ minHeight: 42, fontSize: 14, padding: '0 14px' }}
                         onClick={() => updateAppointmentStatus(appt.id, 'confirmed', 'admin')}
                       >
                         Підтвердити і сповістити
@@ -287,7 +288,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         className="ws-btn ws-btn--secondary"
-                        style={{ minHeight: 36, fontSize: 13, padding: '0 14px' }}
+                        style={{ minHeight: 42, fontSize: 14, padding: '0 14px' }}
                         onClick={() => updateAppointmentStatus(appt.id, 'completed', 'admin')}
                       >
                         Завершити візит (+бонуси)
@@ -297,7 +298,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         className="ws-btn ws-btn--danger"
-                        style={{ minHeight: 36, fontSize: 13, padding: '0 14px' }}
+                        style={{ minHeight: 42, fontSize: 14, padding: '0 14px' }}
                         onClick={() => updateAppointmentStatus(appt.id, 'cancelled', 'admin')}
                       >
                         Скасувати
@@ -444,7 +445,7 @@ export default function AdminPage() {
           </button>
 
           {hotFeedback ? (
-            <p className="m-0 text-sm font-medium" style={{ color: 'var(--p-action)' }}>
+            <p role="status" aria-live="polite" className="m-0 text-sm font-medium" style={{ color: 'var(--p-action)' }}>
               {hotFeedback}
             </p>
           ) : null}
@@ -459,6 +460,7 @@ export default function AdminPage() {
           </h2>
           <form onSubmit={handleAddPromo} className="flex flex-col gap-3">
             <input
+              aria-label="Назва акції"
               className="ws-input"
               placeholder="Назва акції"
               value={promoTitle}
@@ -466,6 +468,7 @@ export default function AdminPage() {
               required
             />
             <textarea
+              aria-label="Короткі умови акції"
               className="ws-textarea"
               style={{ minHeight: 72 }}
               placeholder="Короткі умови акції"
@@ -473,20 +476,23 @@ export default function AdminPage() {
               onChange={(e) => setPromoDesc(e.target.value)}
               required
             />
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input
+                aria-label="Промокод"
                 className="ws-input"
                 placeholder="Промокод"
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value)}
               />
               <input
+                aria-label="Бейдж знижки"
                 className="ws-input"
                 placeholder="Бейдж (-15%)"
                 value={promoDiscountLabel}
                 onChange={(e) => setPromoDiscountLabel(e.target.value)}
               />
               <input
+                aria-label="Діє до (РРРР-ММ-ДД)"
                 className="ws-input"
                 placeholder="Діє до (РРРР-ММ-ДД)"
                 value={promoUntil}
@@ -509,7 +515,8 @@ export default function AdminPage() {
                 </div>
                 <button
                   type="button"
-                  className="ws-chip"
+                  aria-pressed={p.isActive}
+                  className={`ws-chip ${p.isActive ? 'ws-chip--active' : ''}`}
                   onClick={() => togglePromotion(p.id)}
                 >
                   {p.isActive ? 'Активна' : 'Прихована'}
@@ -524,8 +531,9 @@ export default function AdminPage() {
             Останні пости соцмереж
           </h2>
           <form onSubmit={handleAddSocial} className="flex flex-col gap-3">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <select
+                aria-label="Платформа соцмережі"
                 className="ws-select"
                 value={socialPlatform}
                 onChange={(e) => setSocialPlatform(e.target.value as SocialPostItem['platform'])}
@@ -536,7 +544,9 @@ export default function AdminPage() {
                 <option value="facebook">Facebook</option>
               </select>
               <input
-                className="ws-input col-span-2"
+                aria-label="Посилання на пост або відео"
+                type="url"
+                className="ws-input sm:col-span-2"
                 placeholder="Посилання на пост або відео"
                 value={socialUrl}
                 onChange={(e) => setSocialUrl(e.target.value)}
@@ -544,6 +554,7 @@ export default function AdminPage() {
               />
             </div>
             <input
+              aria-label="Короткий заголовок поста"
               className="ws-input"
               placeholder="Короткий заголовок поста"
               value={socialTitle}
@@ -551,6 +562,8 @@ export default function AdminPage() {
               required
             />
             <input
+              aria-label="Посилання на обкладинку (опціонально)"
+              type="url"
               className="ws-input"
               placeholder="Посилання на обкладинку (опціонально)"
               value={socialCoverUrl}
