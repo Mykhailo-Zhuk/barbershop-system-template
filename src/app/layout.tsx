@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { SalonProvider } from '@/lib/store/salon-context';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -251,7 +250,7 @@ export default function RootLayout({
         <Script id="taste-init-flags" strategy="beforeInteractive">
           {`document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);`}
         </Script>
-        <SalonProvider>{children}</SalonProvider>
+        {children}
       </body>
     </html>
   );
