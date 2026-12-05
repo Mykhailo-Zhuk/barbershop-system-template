@@ -2,184 +2,8 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @source not "../../.taste-skill";
 
-/* Dealt clay-pine palette + Lora / Nunito Sans pairing (start.mjs css --page place --palette clay-pine --type lora) */
-:root {
-  --p-bg: #efe9e0;
-  --p-surface: #e2d9cb;
-  --p-ink: #22261f;
-  --p-muted: #5a5c53;
-  --p-accent: #2e5b44;
-  --p-accent-ink: #ffffff;
-  --p-action: #2e5b44;
-  --p-action-ink: #ffffff;
-  --p-inv-bg: #22261f;
-  --p-inv-surface: #2e322a;
-  --p-inv-ink: #efe9e0;
-  --p-inv-muted: #a19e96;
-  --p-inv-accent: #efe9e0;
-  --p-inv-accent-ink: #22261f;
-  --p-inv-action: #efe9e0;
-  --p-inv-action-ink: #22261f;
-  --font-display: "Lora", Georgia, serif;
-  --font-text: "Nunito Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.015em;
-}
-
-/* Place page specific rules (references/sections.md section 4 & in-page-service.html) */
-.visit-panel {
-  background: var(--g-alt, var(--p-surface));
-  padding: 40px;
-}
-
-.type-moment {
-  font: var(--display-weight) clamp(40px, 5.4vw, 84px)/1.04 var(--font-display);
-  letter-spacing: -0.025em;
-  margin: 0 0 var(--s-6);
-}
-
-.type-moment a {
-  color: inherit;
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0 2px;
-  transition: background-size 260ms var(--ease);
-}
-
-.type-moment a:hover {
-  background-size: 100% 2px;
-}
-
-.pair-photos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.pair-photos__link {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-}
-
-.pair-photos__link img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease);
-}
-
-.pair-photos__link:hover img {
-  transform: scale(1.03);
-}
-
-.develop {
-  margin: 0;
-  overflow: hidden;
-  height: min(500px, var(--ly-fit, 500px));
-}
-
-.develop a {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.develop img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease);
-}
-
-.develop a:hover img {
-  transform: scale(1.03);
-}
-
-.editorial-tile {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 240ms var(--ease);
-}
-
-.editorial-tile:hover {
-  transform: translateY(-2px);
-}
-
-.editorial-tile__media {
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  margin-bottom: var(--s-4);
-}
-
-.editorial-tile__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease);
-}
-
-.editorial-tile:hover .editorial-tile__media img {
-  transform: scale(1.03);
-}
-
-.editorial-tile__title {
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.35;
-  font-weight: 400;
-  margin: 0 0 var(--s-2);
-}
-
-.editorial-tile__text {
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--p-muted);
-  margin: 0 0 var(--s-3);
-}
-
-.rows .rows__name small {
-  display: block;
-  font-weight: 400;
-  color: var(--p-muted);
-  font-size: 16px;
-  line-height: 1.45;
-  margin-top: 2px;
-}
-
-.story-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: var(--s-6);
-}
-
-@media (max-width: 1023px) {
-  .visit-panel {
-    padding: 28px;
-  }
-  .develop {
-    height: auto;
-    aspect-ratio: 4 / 3;
-    margin-top: var(--s-5);
-  }
-}
-
-@media (max-width: 639px) {
-  .visit-panel {
-    padding: 24px;
-  }
-  .pair-photos {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
+html {
+  scroll-padding-top: 84px;
 }
 
 /* Interactive workspace views (/book, /cabinet, /master, /admin, /experts, /qr) */
@@ -256,8 +80,16 @@
   font-weight: 500;
   font-family: var(--font-text);
   cursor: pointer;
+  touch-action: manipulation;
   text-decoration: none;
   transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
+}
+
+.ws-btn:focus-visible,
+.ws-chip:focus-visible,
+.ws-page a:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 2px;
 }
 
 .ws-btn:active {
@@ -308,6 +140,7 @@
   background: var(--p-bg);
   color: var(--p-ink);
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
